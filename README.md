@@ -1,67 +1,31 @@
-# Campo Minado — Android (HTML + GitHub Actions)
+# Campo Minado — Projeto Android
 
-Este projeto empacota o seu `index.html` enviado em um aplicativo Android usando Capacitor. O GitHub Actions compila o APK automaticamente e publica o arquivo em **Releases** quando você envia uma tag `v*`.
+Projeto HTML empacotado para Android com Capacitor 6, ícone oficial realista e geração automática de APK pelo GitHub Actions.
 
-## O que já está configurado
+## Estrutura
 
-- Aplicativo: **Campo Minado**
-- Identificador Android: `br.com.campominado.app`
-- Seu jogo HTML original está em `www/index.html`.
-- Compilação automática pelo GitHub Actions.
-- Publicação automática no GitHub Releases ao enviar uma tag, por exemplo `v1.0.0`.
+- `www/index.html` — jogo Campo Minado original
+- `assets/icon.png` — arte do ícone oficial do APK
+- `scripts/generate-icons.py` — gera ícones Android em várias densidades e ícone adaptativo
+- `.github/workflows/android-release.yml` — compila o APK e publica uma Release quando uma tag `v*` é enviada
 
-## Publicar no GitHub
+## Como usar no GitHub pelo celular
 
-1. Crie um repositório no GitHub, por exemplo `campo-minado-android`.
-2. Envie o conteúdo desta pasta para a branch `main` (os arquivos e pastas, não o ZIP fechado).
-3. Abra a aba **Actions** do repositório. Se solicitado, habilite workflows.
-4. Para testar a compilação, selecione **Compilar APK e publicar no GitHub Releases** e clique em **Run workflow**.
-5. Quando terminar, abra a execução e baixe `Campo-Minado-APK` em **Artifacts**.
+1. Baixe e extraia este ZIP.
+2. Abra seu repositório no GitHub pelo navegador.
+3. Entre em **Code** e escolha **Add file → Upload files**.
+4. Envie os arquivos e pastas que estão dentro de `Campo-Minado-Android-Completo`, mantendo a estrutura de pastas.
+5. Confirme em **Commit changes**.
+6. Entre em **Actions**, abra **Gerar APK Android** e toque em **Run workflow**.
+7. Quando terminar com marca verde, abra a execução e baixe o arquivo `Campo-Minado-APK` em **Artifacts**.
 
-## Fazer um lançamento
+## Criar uma Release
 
-Depois que o projeto estiver na branch `main`, crie e envie uma tag:
+Depois de enviar o projeto, crie uma tag no GitHub com nome como `v1.0.0`. O workflow compila o APK e anexa o arquivo à Release correspondente.
 
-```bash
-git tag v1.0.0
-git push origin v1.0.0
-```
+## Observações
 
-Isso inicia uma nova compilação e cria um lançamento em **Releases**, anexando `app-debug.apk`.
-
-Para uma atualização futura, envie suas alterações e use uma tag nova, como `v1.0.1`. Não reutilize uma tag já publicada.
-
-## Atualizar o jogo
-
-Substitua `www/index.html` pela nova versão do seu HTML. Mantenha `appId` igual em `capacitor.config.json` para que o Android reconheça o aplicativo como o mesmo app.
-
-## Aviso importante: APK de teste e assinatura de produção
-
-A configuração atual gera `app-debug.apk`, assinado com a chave de depuração automática. É apropriado para testar o fluxo e instalar manualmente, mas não é a configuração recomendada para distribuir atualizações de produção.
-
-Antes de distribuir amplamente, configure uma chave de assinatura de produção (keystore) e os segredos necessários no GitHub Actions. Guarde a keystore e as senhas fora do repositório e faça backup seguro. Todas as versões futuras precisam usar a mesma chave e o mesmo `appId`; caso contrário, o Android pode impedir a atualização por cima da instalação existente.
-
-## Personalização futura
-
-- Nome exibido: `appName` em `capacitor.config.json`.
-- Identificador do pacote: `appId` em `capacitor.config.json`.
-- Jogo: `www/index.html`.
-
-## Tecnologias
-
-- HTML, CSS e JavaScript
-- Capacitor 6
-- GitHub Actions
-- Android Gradle Plugin / Java 17
-
-Documentação: https://capacitorjs.com/docs
-
-
-## Ícone do aplicativo
-
-O ícone realista está em `assets/icon.png`. Durante a compilação automática, o workflow gera os ícones Android para diferentes densidades e o ícone adaptativo. Para trocar o ícone futuramente, substitua `assets/icon.png` por outra imagem quadrada de alta resolução, mantendo o mesmo caminho e nome.
-
-
-## Correção da geração do ícone
-
-O workflow configura Python e Pillow, cria a pasta Android, gera os ícones (PNG e adaptativos) e só então sincroniza e compila o projeto. O arquivo `scripts/generate-icons.py` precisa permanecer no repositório junto de `assets/icon.png`.
+- O APK gerado pelo workflow é um APK de depuração (`app-debug.apk`), adequado para instalação e testes.
+- O ícone aparece como ícone do aplicativo Android, não dentro da tela do jogo.
+- O `applicationId` é `br.com.campominado.app`. Para atualizar uma instalação existente, mantenha esse identificador e assine versões distribuídas com a mesma chave.
+- A compilação é executada pelo GitHub Actions; este pacote ainda não é um APK compilado.
